@@ -33,7 +33,7 @@ In order to compile our tool you have to do following steps:
                                      allows to avoid many split operations
     -modelChecker= abc|nuxmv|simple  Option simple enable our model checker that is 
                                      used on formulae without splitting (recommended
-                                     uses with +splitOpt)
+                                     uses with +splitOpt). Default is nuxmv.
     +minimalSuccessors               enable minimal successor computation within 
                                      modelchecker (abc, nuxmv)
     +assert                          ??????????????????
