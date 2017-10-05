@@ -10,10 +10,19 @@ Following packages are needed in order to compile and run Sloth on your system:<
 &nbsp;&nbsp;&nbsp;(OpenJDK >= 1.7)<br />
 &nbsp;&nbsp;&nbsp;(sbt >= 1.0.1)<br />
 &nbsp;&nbsp;&nbsp;(abc >= 1.0.1)<br />
+&nbsp;&nbsp;&nbsp;(aiger >= 1.9.4)<br />
 &nbsp;&nbsp;&nbsp;(nuXmv >= 1.1.1)<br />
 
 == Download and Install ==
-blabal
+In order to compile our tool you have to do following steps:
+#Download these packages and install them as directed:
+#*aiger - <a href="http://fmv.jku.at/aiger/">http://fmv.jku.at/aiger/</a>
+#*nuXmv - <a href="https://es-static.fbk.eu/tools/nuxmv/index.php">https://es-static.fbk.eu/tools/nuxmv/</a>
+#*abc - <a href="https://bitbucket.org/alanmi/abc/">https://bitbucket.org/alanmi/abc/</a>
+#Clone the repository to the local repository
+#:<code>$ git clone https://github.com/uuverifiers/sloth.git</code>
+#Copy the files <code>aigtoaig</code> (aiger), <code>abc</code> and <code>nuXmv</code> into <code>/usr/bin/</code>
+# Run <code>sbt assembly</code>
 
 == Usage ==
 
@@ -190,3 +199,5 @@ The Empty Regular Expression: ????????????????????????<br />
 The Regular Expression that contains all characters:<br />
 &nbsp;&nbsp;&nbsp;<code>re.allchar</code><br />
 </div>
+
+=== Transducers ===
