@@ -29,10 +29,13 @@ In order to compile our tool you have to do following steps:
  ./sloth [options] [file]
  Sloth options:
     +model                           enable print model of variables
-    +splitOpt                        enable split optimization. This optimization allows to avoid many split operations
-    +modelChecker= abc|nuxmv|simple  Opiton simple enable our model checker that is used on formulae without splitting 
-                                     (recomaned uses with +splitOpt)
-    +minimalSuccessors               enable minimal successor computation within modelchecker (abc, nuxmv)
+    +splitOpt                        enable split optimization. This optimization 
+                                     allows to avoid many split operations
+    -modelChecker= abc|nuxmv|simple  Option simple enable our model checker that is 
+                                     used on formulae without splitting (recommended
+                                     uses with +splitOpt)
+    +minimalSuccessors               enable minimal successor computation within 
+                                     modelchecker (abc, nuxmv)
     +assert                          ??????????????????
 
 == Input language ==
