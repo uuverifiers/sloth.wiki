@@ -40,7 +40,7 @@ In order to compile our tool you have to do following steps:
 
 == Input language ==
 
-This section focuses on input written in SMT-LIB 2 format. Examples are available in director Test.
+This section focuses on input written in SMT-LIB 2 format. Examples are available in director tests.
 {| class="wikitable"
 |
 !|SMTLIB language
