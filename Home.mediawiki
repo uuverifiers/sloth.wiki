@@ -1,0 +1,192 @@
+= Sloth - SMT solver for string =
+
+== About ==
+
+Sloth is an implementation of decision procedure for several relevant fragments,including straight-line, which is decidable and is sufficiently expressive in practice for many applications. The tool use succinct  alternating finite-state automata (AFA) as concise symbolic representations of string constraints and use the model checking algorithms like IC3 for solving emptiness of the AFA.
+
+== Requirements ==
+
+Following packages are needed in order to compile and run Sloth on your system:<br />
+&nbsp;&nbsp;&nbsp;(OpenJDK >= 1.7)<br />
+&nbsp;&nbsp;&nbsp;(sbt >= 1.0.1)<br />
+&nbsp;&nbsp;&nbsp;(abc >= 1.0.1)<br />
+&nbsp;&nbsp;&nbsp;(nuXmv >= 1.1.1)<br />
+
+== Download and Install ==
+blabal
+
+== Usage ==
+
+ ./sloth [options] [file]
+ Sloth options:
+    +model                           enable print model of variables
+    +splitOpt                        enable split optimization. This optimization allows to avoid many split operations
+    +modelChecker= abc|nuxmv|simple  Opiton simple enable our model checker that is used on formulae without splitting 
+                                     (recomaned uses with +splitOpt)
+    +minimalSuccessors               enable minimal successor computation within modelchecker (abc, nuxmv)
+    +assert                          ??????????????????
+
+== Input language ==
+
+This section focuses on input written in SMT-LIB 2 format. Examples are available in director Test.
+{| class="wikitable"
+|
+!|SMTLIB language
+|-
+|String Sort
+|<code>String</code>
+|-
+|String literals
+|<code>"abcdef"</code>
+|-
+|String equality
+|<code>(= s1 s2)</code>
+|-
+|Concatenation 
+|<code>(str.++ s1 ... sn)</code>
+|-
+|Single replacement
+|<code>(str.replace s t1 t2)</code>
+|-
+|Replacement
+|<code>(str.replaceall s t1 t2)</code>
+|-
+|Membership in regular expression
+|<code>(str.in.re s r)</code>
+|-
+|String to regular expression
+|<code>(str.to.re s)</code>
+|-
+|Regular expression concatenation
+|<code>(re.++ r1 ... rn)</code>
+|-
+|Regular expression union
+|<code>(re.union r1 ... rn)</code>
+|-
+|Regular expression intersection
+|<code>(re.inter r1 ... rn)</code>
+|-
+|Regular expression Kleene star
+|<code>(re.* r)</code>
+|-
+|Regular expression plus
+|<code>(re.+ r)</code>
+|-
+|Regular expression character range
+|<code>(re.range s t)</code>
+|}
+
+=== String literals ===
+
+Literal alphabet can consist 256 characters (8-bit) from Extended ASCII. String literals are composed from printable characters (value between 0x20 and 0x7e) in double quotes. Escape sequences are supported too. They are interpreted in the usually way as show the following table.
+{| class="wikitable"
+|\0 ... \9
+|represents ASCII character 0 … 9, respectively
+|-
+|\a, \b, \e, \f, \n,\r, \t, \v
+|represents its corresponding ASCII character
+|-
+|\ooo
+|encodes a single ASCII character where ooo consists of exactly three digits in the octal encoding of the character (from 0 to 377)
+|-
+|\xNN
+|encodes a single ASCII character, where NN is two-digit hexadecimal constant
+|}
+The backslash character (\) is silently ignored when it is followed by a sequence of characters not recognized as an escape sequence. Non-printable/extended ASCII character is printed in the exadecimal format \xNN, except for the character denoted by the escape sequences \a, \b, \e, \f, \n, \r, \t, \v, which are printed using those escape sequences. 
+
+=== String operations ===
+
+<div>
+To define a string variable/constant:<br />
+&nbsp;&nbsp;&nbsp;<code>(declare-fun x () String)</code><br />
+or<br />
+&nbsp;&nbsp;&nbsp;<code>(declare-const x () String)</code>
+</div>
+<br />
+<div>
+String Concatenation:<br />
+&nbsp;&nbsp;&nbsp;<code>(str.++ s1 ... sn)</code><br />
+where s1, ..., sn are string terms. String concatenation takes at least 2 arguments.
+</div>
+<br />
+<div>
+String equality:<br />
+&nbsp;&nbsp;&nbsp;<code>(= s1 s2)</code><br />
+where both s1 and s2 are string terms and they are equal iff they contain the same characters appearing in the same order.
+</div>
+<br />
+<div>
+String Single Replacement:<br />
+&nbsp;&nbsp;&nbsp;<code>(str.replace s t1 t2)</code><br />
+where s, t1 and t2 are string terms, t1 is non-empty. This function searches the string s for the specified value t1, and returns a new string where the first occurrence of the specified value t1 is replaced by the string t2. 
+</div>
+<br />
+<div>
+String Replacement:<br />
+&nbsp;&nbsp;&nbsp;<code>(str.replaceall s t1 t2)</code><br />
+where s, t1 and t2 are string terms, t1 is non-empty. This function searches the string s for the specified value t1, and returns a new string where the all occurrences of the specified value t1 is replaced by the string t2. 
+</div>
+=== Symbolic Regular Expression ===
+<div>
+Membership Constraint: <br />
+&nbsp;&nbsp;&nbsp;<code>(str.in.re s r)</code><br />
+where s is a string term and r is a regular expression.
+</div>
+<br />
+<div>
+String to Regular Expression Conversion:<br />
+&nbsp;&nbsp;&nbsp;<code>(str.to.re s)</code><br />
+where s is a string term. The statement turns a regular expression that only contains a string s.
+</div>
+<br />
+<div>
+Regular Expression Concatenation:<br />
+&nbsp;&nbsp;&nbsp;<code>(re.++ r_1 ... r_n)</code><br />
+where r_1, ..., r_n are regular expressions.
+</div>
+<br />
+<div>
+Regular Expression Alternation:<br />
+&nbsp;&nbsp;&nbsp;<code>(re.union r_1 ... r_n)</code><br />
+where r_1, ..., r_n are regular expressions.
+</div>
+<br />
+<div>
+Regular Expression Intersection:<br />
+&nbsp;&nbsp;&nbsp;<code>(re.inter r_1 ... r_n)</code><br />
+where r_1, ..., r_n are regular expressions.
+</div>
+<br />
+<div>
+Regular Expression Kleene-Star:<br />
+&nbsp;&nbsp;&nbsp;<code>(re.* r)</code><br />
+where r is a regular expression.
+</div>
+<br />
+<div>
+Regular Expression Kleene-Cross:<br />
+&nbsp;&nbsp;&nbsp;<code>(re.+ r)</code><br />
+where r is a regular expression.
+</div>
+<br />
+<div>
+Regular Expression Option: ??????????????????????????<br />
+&nbsp;&nbsp;&nbsp;<code>(re.opt r)</code><br />
+where r is a regular expression.
+</div>
+<br />
+<div>
+Regular Expression Range:<br />
+&nbsp;&nbsp;&nbsp;<code>(re.range s t)</code><br />
+where s, t are single characters in double quotes, e.g. "a", "b". It returns a regular expression that contains any character between s and t.
+</div>
+<br />
+<div>
+The Empty Regular Expression: ????????????????????????<br />
+&nbsp;&nbsp;&nbsp;<code>re.nostr</code><br />
+</div>
+<br />
+<div>
+The Regular Expression that contains all characters:<br />
+&nbsp;&nbsp;&nbsp;<code>re.allchar</code><br />
+</div>
