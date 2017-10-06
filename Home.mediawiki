@@ -129,7 +129,7 @@ The backslash character (\) is silently ignored when it is followed by a sequenc
 To define a string variable/constant:<br />
 &nbsp;&nbsp;&nbsp;<code>(declare-fun x () String)</code><br />
 or<br />
-&nbsp;&nbsp;&nbsp;<code>(declare-const x () String)</code>
+&nbsp;&nbsp;&nbsp;<code>(declare-const x String)</code>
 </div>
 <br />
 <div>
