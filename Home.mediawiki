@@ -194,7 +194,7 @@ where r is a regular expression.
 </div>
 <br />
 <div>
-Regular Expression Option: ??????????????????????????<br />
+Regular Expression Option:<br />
 &nbsp;&nbsp;&nbsp;<code>(re.opt r)</code><br />
 where r is a regular expression.
 </div>
@@ -206,7 +206,7 @@ where s, t are single characters in double quotes, e.g. "a", "b". It returns a r
 </div>
 <br />
 <div>
-The Empty Regular Expression: ????????????????????????<br />
+The Empty Regular Expression (recognising the empty set):<br />
 &nbsp;&nbsp;&nbsp;<code>re.nostr</code><br />
 </div>
 <br />
