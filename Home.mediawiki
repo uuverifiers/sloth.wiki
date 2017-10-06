@@ -107,7 +107,7 @@ Sloth is mostly compatible with input language from CVC4 (<a href="http://cvc4.c
 
 === String literals ===
 
-Literal alphabet can consist 256 characters (8-bit) from Extended ASCII. String literals are composed from printable characters (value between 0x20 and 0x7e) in double quotes. Escape sequences are supported too. They are interpreted in the usually way as show the following table.
+At the moment Sloth only supports 256 character (8-bit) Extended ASCII alphabets. String literals are composed from printable characters (value between 0x20 and 0x7e) in double quotes. Escape sequences are supported too. They are interpreted in the usual way, as shown in the following table.
 {| class="wikitable"
 |\0 ... \9
 |represents ASCII character 0 … 9, respectively
