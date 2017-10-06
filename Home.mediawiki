@@ -26,7 +26,8 @@ In order to compile a binary release of Sloth, you have to do following steps:
 #*aiger - <a href="http://fmv.jku.at/aiger/">http://fmv.jku.at/aiger/</a>
 #*nuXmv - <a href="https://es-static.fbk.eu/tools/nuxmv/index.php">https://es-static.fbk.eu/tools/nuxmv/</a>
 #*abc - <a href="https://bitbucket.org/alanmi/abc/">https://bitbucket.org/alanmi/abc/</a>
-
+#Copy the files <code>aigtoaig</code> (aiger), <code>abc</code> and <code>nuXmv</code> into <code>/usr/bin/</code>
+#Download one of the <a href="https://github.com/uuverifiers/sloth/releases">binary releases</a>, unpack it, and call <code>./sloth</code>.
 
 == Download and Installation from Sources ==
 In order to compile Sloth from the sources, in addition you need the Scala build system, which is included in common Linux distributions:
@@ -34,9 +35,9 @@ In order to compile Sloth from the sources, in addition you need the Scala build
 <li>sbt >= 1.0</li>
 </ul>
 
+The follow the steps:
 #Clone the repository to the local repository
 #:<code>$ git clone https://github.com/uuverifiers/sloth.git</code>
-#Copy the files <code>aigtoaig</code> (aiger), <code>abc</code> and <code>nuXmv</code> into <code>/usr/bin/</code>
 # Run <code>sbt assembly</code>
 
 == Usage ==
