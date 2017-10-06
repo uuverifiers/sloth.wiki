@@ -204,3 +204,51 @@ The Regular Expression that contains all characters:<br />
 </div>
 
 === Transducers ===
+We can represent transducers in a very flexible way due to mutually recursive functions with multiple arguments. The characteristic function of the language accepted by an transducer can be written as a set of mutually (primitive) recursive functions over strings; the equations defining the functions directly correspond to the transitions of the transducer. Obviously, recursive functions are a lot more general than transducer, but we can use fragments (syntactically) of mutually recursive functions that exactly capture certain classes of transducer. For instance, the following transducer defines the successor operation in binary arithmetic: <br />
+
+ (define-funs-rec ((s0 ((x String) (y String)) Bool)
+                   (s1 ((x String) (y String)) Bool)) (
+                   ; definition of s0
+                   (or (and (str.prefixof "0" x)
+                            (str.prefixof "0" y)
+                            (s0 (str.tail x) (str.tail y)))
+                       (and (str.prefixof "1" x)
+                            (str.prefixof "1" y)
+                            (s0 (str.tail x) (str.tail y)))
+                       (and (str.prefixof "0" x)
+                            (str.prefixof "1" y)
+                            (s1 (str.tail x) (str.tail y))))
+                   ; definition of s1
+                   (or (and (str.empty x)
+                            (str.empty y))
+                       (and (str.prefixof "1" x)
+                            (str.prefixof "0" y)
+                            (s1 (str.tail x) (str.tail y))))))
+
+We can write symbolic transducers in more or less the same way, just by allowing arbitrary SMT-LIB predicates over the letters (str.head x), (str.head y) instead of only str.prefixof predicates. For instance, considering strings over 8-bit bit-vectors, the following recursive function describes to-uppercase transducer.
+
+ (define-fun-rec toUpper ((x String) (y String)) Bool
+                          (or (and (= x "") (= y ""))
+                              (and (= (seq-head y)
+                                      (ite (and (bvule (_ bv97 8) (seq-head x))   ; 'a'
+                                                (bvule (seq-head x) (_ bv122 8))) ; 'z'
+                                           (bvsub (seq-head x) (_ bv32 8))        ; 'a' -> 'A', etc.
+                                           (seq-head x)))
+                                   (toUpper (seq-tail x) (seq-tail y)))))
+
+Non-length-preserving transducers lead to a slightly different recursion scheme, where some arguments might be passed through unchanged in the recursive call. For instance, a transducer replacing every "a" with "aa" (and leaving 'b' unchanged) can be written as:
+
+ (define-funs-rec ((s0 ((x String) (y String)) Bool)
+                   (s1 ((x String) (y String)) Bool)) (
+                   ; definition of s0
+                   (or (and (str.empty x)
+                            (str.empty y))
+                       (and (str.prefixof "b" x)
+                            (str.prefixof "b" y)
+                            (s0 (str.tail x) (str.tail y)))
+                       (and (str.prefixof "a" x)
+                            (str.prefixof "a" y)
+                            (s1 (str.tail x) (str.tail y))))
+                   ; definition of s1
+                   (and (str.prefixof "a" y)
+                        (s0 x (str.tail y))))) 
