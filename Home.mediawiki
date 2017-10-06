@@ -42,19 +42,21 @@ The follow the steps:
 
  ./sloth [options] [file]
  Sloth options:
-    +model                           enable print model of variables
+    +model                           print models/satisfying assignments
     +splitOpt                        enable split optimization. This optimization 
-                                     allows to avoid many split operations
-    -modelChecker= abc|nuxmv|simple  Option simple enable our model checker that is 
+                                     sometimes reduces the number of considered cases
+                                     significantly
+    -modelChecker=abc|nuxmv|simple   choose the model checker, default is nuxmv.
+                                     Option "simple" enable our model checker that is 
                                      used on formulae without splitting (recommended
-                                     uses with +splitOpt). Default is nuxmv.
-    +minimalSuccessors               enable minimal successor computation within 
-                                     modelchecker (abc, nuxmv)
-    +assert                          ??????????????????
+                                     uses with +splitOpt).
+    +minimalSuccessors               enable an optimisation that reduces the set of
+                                     of considered AFA states (use for abc, nuxmv)
+    +assert                          enable runtime assertions in Sloth
 
 == Input language ==
 
-We are compatible with input language from CVC4 (<a href="http://cvc4.cs.stanford.edu/wiki/Strings">http://cvc4.cs.stanford.edu/wiki/Strings</a>). We support a subset of their operations. Below is an enumeration description of the operations we support. We recommend to see directory the tests, which contains examples of use.
+We are compatible with input language from CVC4 (<a href="http://cvc4.cs.stanford.edu/wiki/Strings">http://cvc4.cs.stanford.edu/wiki/Strings</a>), supporting a large subset of their string operations; a list of supported operations is given below. We recommend to see directory the tests, which contains examples of use.
 {| class="wikitable"
 |
 !|SMTLIB language
