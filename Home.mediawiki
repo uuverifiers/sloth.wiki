@@ -6,15 +6,25 @@ Sloth is a decision procedure for several relevant fragments of string constrain
 
 == Requirements ==
 
-Following packages are needed in order to compile and run Sloth on your system:<br />
-&nbsp;&nbsp;&nbsp;(OpenJDK >= 1.7)<br />
-&nbsp;&nbsp;&nbsp;(sbt >= 1.0.1)<br />
-&nbsp;&nbsp;&nbsp;(abc >= 1.0.1)<br />
-&nbsp;&nbsp;&nbsp;(aiger >= 1.9.4)<br />
-&nbsp;&nbsp;&nbsp;(nuXmv >= 1.1.1)<br />
+It is easiest to work with one of the <a href="https://github.com/uuverifiers/sloth/releases">binary releases</a> of sloth. The following packages are needed in order to run Sloth on your system:
+<ul>
+<li>OpenJDK >= 1.7</li>
+<li>One of the following model checkers:
+<ul>
+<li>abc >= 1.0.1</li>
+<li>aiger >= 1.9.4</li>
+<li>nuXmv >= 1.1.1</li>
+</ul>
+</li>
+</ul>
 
-== Download and Install ==
-In order to compile our tool you have to do following steps:
+In order to compile Sloth from the sources, in addition you need:
+<ul>
+<li>sbt >= 1.0</li>
+</ul>
+
+== Download and Installation ==
+In order to compile Sloth from the sources, you have to do following steps:
 #Download these packages and install them as directed:
 #*aiger - <a href="http://fmv.jku.at/aiger/">http://fmv.jku.at/aiger/</a>
 #*nuXmv - <a href="https://es-static.fbk.eu/tools/nuxmv/index.php">https://es-static.fbk.eu/tools/nuxmv/</a>
