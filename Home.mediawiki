@@ -56,7 +56,7 @@ The follow the steps:
 
 == Input language ==
 
-Sloth processes constraints in the SMT-LIB 2.5 format, extended with a theory of strings.
+Sloth processes constraints in the SMT-LIB 2.6 format, extended with a theory of strings.
 Sloth is mostly compatible with input language from CVC4 (<a href="http://cvc4.cs.stanford.edu/wiki/Strings">http://cvc4.cs.stanford.edu/wiki/Strings</a>) and supports a large subset of the CVC4 string operations; a summary of supported operations is given below. For examples, we recommend to have a look at the <a href="https://github.com/uuverifiers/sloth/tree/master/tests">tests directory</a>.
 {| class="wikitable"
 |
