@@ -236,11 +236,11 @@ This function can then be used to formulate string constraints, for instance:
   (declare-fun x2 () String)
   (declare-fun x3 () String)
   (declare-fun s0 () String) ; source variable
-
+  ;
   (assert (toUpper x2 x3))
   (assert (= x0 (str.++ "he" s0 "o")))
   (assert (= x2 (str.++ x0 x1)))
-
+  ;
   (check-sat)
   (get-model)
 
