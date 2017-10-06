@@ -11,8 +11,7 @@ It is easiest to work with one of the <a href="https://github.com/uuverifiers/sl
 <li>OpenJDK >= 1.7</li>
 <li>One of the following model checkers:
 <ul>
-<li>abc >= 1.0.1</li>
-<li>aiger >= 1.9.4</li>
+<li>abc >= 1.0.1  (also requires aiger >= 1.9.4)</li>
 <li>nuXmv >= 1.1.1</li>
 </ul>
 </li>
@@ -23,9 +22,8 @@ Sloth is heavily based on the <a href="http://www.philipp.ruemmer.org/princess.s
 == Installation as Binary ==
 In order to compile a binary release of Sloth, you have to do following steps:
 #Download one of these packages and install them as directed:
-#*aiger - <a href="http://fmv.jku.at/aiger/">http://fmv.jku.at/aiger/</a>
 #*nuXmv - <a href="https://es-static.fbk.eu/tools/nuxmv/index.php">https://es-static.fbk.eu/tools/nuxmv/</a>
-#*abc - <a href="https://bitbucket.org/alanmi/abc/">https://bitbucket.org/alanmi/abc/</a>
+#*abc - <a href="https://bitbucket.org/alanmi/abc/">https://bitbucket.org/alanmi/abc/</a> and aiger - <a href="http://fmv.jku.at/aiger/">http://fmv.jku.at/aiger/</a>
 #Copy the files <code>aigtoaig</code> (aiger), <code>abc</code> and <code>nuXmv</code> into <code>/usr/bin/</code>
 #Download one of the <a href="https://github.com/uuverifiers/sloth/releases">binary releases</a>, unpack it, and call <code>./sloth</code>.
 
