@@ -18,17 +18,22 @@ It is easiest to work with one of the <a href="https://github.com/uuverifiers/sl
 </li>
 </ul>
 
+Sloth is heavily based on the <a href="http://www.philipp.ruemmer.org/princess.shtml">Princess theorem prover</a>, which is included in the binary release packages. 
+
+== Installation as Binary ==
+In order to compile a binary release of Sloth, you have to do following steps:
+#Download one of these packages and install them as directed:
+#*aiger - <a href="http://fmv.jku.at/aiger/">http://fmv.jku.at/aiger/</a>
+#*nuXmv - <a href="https://es-static.fbk.eu/tools/nuxmv/index.php">https://es-static.fbk.eu/tools/nuxmv/</a>
+#*abc - <a href="https://bitbucket.org/alanmi/abc/">https://bitbucket.org/alanmi/abc/</a>
+
+
 == Download and Installation from Sources ==
 In order to compile Sloth from the sources, in addition you need the Scala build system, which is included in common Linux distributions:
 <ul>
 <li>sbt >= 1.0</li>
 </ul>
 
-In order to compile Sloth from the sources, you have to do following steps:
-#Download these packages and install them as directed:
-#*aiger - <a href="http://fmv.jku.at/aiger/">http://fmv.jku.at/aiger/</a>
-#*nuXmv - <a href="https://es-static.fbk.eu/tools/nuxmv/index.php">https://es-static.fbk.eu/tools/nuxmv/</a>
-#*abc - <a href="https://bitbucket.org/alanmi/abc/">https://bitbucket.org/alanmi/abc/</a>
 #Clone the repository to the local repository
 #:<code>$ git clone https://github.com/uuverifiers/sloth.git</code>
 #Copy the files <code>aigtoaig</code> (aiger), <code>abc</code> and <code>nuXmv</code> into <code>/usr/bin/</code>
