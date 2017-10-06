@@ -18,12 +18,12 @@ It is easiest to work with one of the <a href="https://github.com/uuverifiers/sl
 </li>
 </ul>
 
-In order to compile Sloth from the sources, in addition you need:
+== Download and Installation from Sources ==
+In order to compile Sloth from the sources, in addition you need the Scala build system, which is included in common Linux distributions:
 <ul>
 <li>sbt >= 1.0</li>
 </ul>
 
-== Download and Installation ==
 In order to compile Sloth from the sources, you have to do following steps:
 #Download these packages and install them as directed:
 #*aiger - <a href="http://fmv.jku.at/aiger/">http://fmv.jku.at/aiger/</a>
