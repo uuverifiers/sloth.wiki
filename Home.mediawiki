@@ -123,7 +123,7 @@ At the moment Sloth only supports 256 character (8-bit) Extended ASCII alphabets
 |}
 The backslash character (\) is silently ignored when it is followed by a sequence of characters not recognized as an escape sequence. Non-printable/extended ASCII character is printed in the exadecimal format \xNN, except for the character denoted by the escape sequences \a, \b, \e, \f, \n, \r, \t, \v, which are printed using those escape sequences. 
 
-=== String operations ===
+=== Operations on Strings ===
 
 <div>
 To define a string variable/constant:<br />
