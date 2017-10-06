@@ -229,6 +229,21 @@ For instance, considering strings over 8-bit bit-vectors, the following recursiv
                      (seq-head x)))
              (toUpper (seq-tail x) (seq-tail y)))))
 
+This function can then be used to formulate string constraints, for instance:
+
+  (declare-fun x0 () String)
+  (declare-fun x1 () String)
+  (declare-fun x2 () String)
+  (declare-fun x3 () String)
+  (declare-fun s0 () String) ; source variable
+
+  (assert (toUpper x2 x3))
+  (assert (= x0 (str.++ "he" s0 "o")))
+  (assert (= x2 (str.++ x0 x1)))
+
+  (check-sat)
+  (get-model)
+
 Non-length-preserving transducers lead to a slightly different recursion scheme, where some arguments might be passed through unchanged in the recursive call. For instance, a transducer replacing every "a" with "aa" (and leaving 'b' unchanged) can be written as:
 
  (define-fun-rec ((s0 ((x String) (y String)) Bool)
