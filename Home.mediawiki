@@ -74,6 +74,18 @@ Sloth is mostly compatible with input language from CVC4 (<a href="http://cvc4.c
 |Concatenation 
 |<code>(str.++ s1 ... sn)</code>
 |-
+|Head character
+|<code>(seq-head s)</code>
+|-
+|Tail of a string
+|<code>(seq-tail s)</code>
+|-
+|Last character
+|<code>(seq-last s)</code>
+|-
+|String without the last character
+|<code>(seq-first s)</code>
+|-
 |Single replacement
 |<code>(str.replace s t1 t2)</code>
 |-
