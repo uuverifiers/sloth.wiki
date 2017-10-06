@@ -40,7 +40,7 @@ In order to compile our tool you have to do following steps:
 
 == Input language ==
 
-We are compatible with input language from cvc4 (<a href="http://cvc4.cs.stanford.edu/wiki/Strings">http://cvc4.cs.stanford.edu/wiki/Strings</a>). We support a subset of their operations. Below is an enumeration description of the operations we support. We recommend to see directory the tests, which contains examples of use.
+We are compatible with input language from CVC4 (<a href="http://cvc4.cs.stanford.edu/wiki/Strings">http://cvc4.cs.stanford.edu/wiki/Strings</a>). We support a subset of their operations. Below is an enumeration description of the operations we support. We recommend to see directory the tests, which contains examples of use.
 {| class="wikitable"
 |
 !|SMTLIB language
