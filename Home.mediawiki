@@ -57,7 +57,7 @@ The follow the steps:
 == Input language ==
 
 Sloth processes constraints in the SMT-LIB 2.5 format, extended with a theory of strings.
-Sloth is mostly compatible with input language from CVC4 (<a href="http://cvc4.cs.stanford.edu/wiki/Strings">http://cvc4.cs.stanford.edu/wiki/Strings</a>) and supports a large subset of the CVC4 string operations; a list of supported operations is given below. For examples, we recommend to have a look at the <a href="https://github.com/uuverifiers/sloth/tree/master/tests">tests directory</a>.
+Sloth is mostly compatible with input language from CVC4 (<a href="http://cvc4.cs.stanford.edu/wiki/Strings">http://cvc4.cs.stanford.edu/wiki/Strings</a>) and supports a large subset of the CVC4 string operations; a summary of supported operations is given below. For examples, we recommend to have a look at the <a href="https://github.com/uuverifiers/sloth/tree/master/tests">tests directory</a>.
 {| class="wikitable"
 |
 !|SMTLIB language
@@ -123,7 +123,7 @@ At the moment Sloth only supports 256 character (8-bit) Extended ASCII alphabets
 |}
 The backslash character (\) is silently ignored when it is followed by a sequence of characters not recognized as an escape sequence. Non-printable/extended ASCII character is printed in the exadecimal format \xNN, except for the character denoted by the escape sequences \a, \b, \e, \f, \n, \r, \t, \v, which are printed using those escape sequences. 
 
-=== Operations on Strings ===
+=== Most Important Operations on Strings ===
 
 <div>
 To define a string variable/constant:<br />
@@ -139,22 +139,17 @@ where s1, ..., sn are string terms. String concatenation takes at least 2 argume
 </div>
 <br />
 <div>
-String equality:<br />
-&nbsp;&nbsp;&nbsp;<code>(= s1 s2)</code><br />
-where both s1 and s2 are string terms and they are equal iff they contain the same characters appearing in the same order.
-</div>
-<br />
-<div>
 String Single Replacement:<br />
 &nbsp;&nbsp;&nbsp;<code>(str.replace s t1 t2)</code><br />
-where s, t1 and t2 are string terms, t1 is non-empty. This function searches the string s for the specified value t1, and returns a new string where the first occurrence of the specified value t1 is replaced by the string t2. 
+where s, t1 and t2 are string terms, t1 is non-empty. This function searches t1 in s, and returns the string in which the first occurrence of t1 is replaced by the string t2. 
 </div>
 <br />
 <div>
 String Replacement:<br />
 &nbsp;&nbsp;&nbsp;<code>(str.replaceall s t1 t2)</code><br />
-where s, t1 and t2 are string terms, t1 is non-empty. This function searches the string s for the specified value t1, and returns a new string where the all occurrences of the specified value t1 is replaced by the string t2. 
+where s, t1 and t2 are string terms, t1 is non-empty. This function searches t1 the s, and returns a new string where all occurrences of t1 are replaced by string t2. 
 </div>
+
 === Symbolic Regular Expression ===
 <div>
 Membership Constraint: <br />
