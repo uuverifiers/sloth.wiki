@@ -2,7 +2,7 @@
 
 == About ==
 
-Sloth is a decision procedure for several relevant fragments of string constraints, including the straight-line fragment and acyclic formulas. In contrast to most other string solvers, Sloth is able to decide satisfiability of constraints combining <strong>concatenation</strong>, <strong>regular expressions</strong>, and <strong>transduction</strong>, all of which are essential in applications. Sloth uses succinct alternating finite-state automata (AFAs) as concise symbolic representations of string constraints, and uses model checking algorithms like IC3 for solving emptiness of the AFA.
+Sloth is a decision procedure for several relevant fragments of string constraints, including the straight-line fragment and acyclic formulas. In contrast to most other string solvers, Sloth is able to decide satisfiability of constraints combining <strong>concatenation</strong>, <strong>regular expressions</strong>, and <strong>transduction</strong>, all of which are essential in applications. Sloth uses succinct alternating finite-state automata (AFAs) as concise symbolic representations of string constraints, and uses model checking algorithms like IC3 for solving emptiness of the AFA. More details on the algorithm can be found in our POPL'18 paper; a technical report is available <a href="https://github.com/uuverifiers/sloth/blob/master/papers/popl18-efficient.pdf">here</a>.
 
 == Requirements ==
 
